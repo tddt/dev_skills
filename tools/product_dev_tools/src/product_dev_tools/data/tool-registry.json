@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "toolkit_version": "0.1.0",
+  "stages": ["discover", "define", "design", "build", "verify", "release", "learn"],
+  "tools": [
+    {
+      "name": "resolve_skill_tools",
+      "description": "Resolve exact toolkit tools for one named skill and lifecycle stage. Call before selecting a tool when a skill is active.",
+      "writes_files": false,
+      "stages": ["discover", "define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "tooling_status",
+      "description": "Check toolkit version, registry consistency, MCP availability, and supported command entry points without modifying the workspace.",
+      "writes_files": false,
+      "stages": ["discover", "define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "bootstrap_product_workspace",
+      "description": "Create a non-destructive product workspace with lifecycle documents and an explicit stage/evidence map. Existing files are never overwritten.",
+      "writes_files": true,
+      "stages": ["discover", "define"]
+    },
+    {
+      "name": "validate_product_artifact",
+      "description": "Check a product artifact for role-specific minimum fields, evidence, ownership, and handoff data. This is structural validation, not approval.",
+      "writes_files": false,
+      "stages": ["discover", "define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "audit_lifecycle_checkpoint",
+      "description": "Audit all seven lifecycle stage rows in a product checkpoint; distinguish in-progress work from final-stage disposition.",
+      "writes_files": false,
+      "stages": ["discover", "define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "audit_delivery_handoff",
+      "description": "Check that a delivery brief names sender and receiver owners, handoff intent, acceptance evidence, open risks, and the next-stage gate.",
+      "writes_files": false,
+      "stages": ["define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "audit_requirement_traceability",
+      "description": "Check requirement IDs for uniqueness and verify each row links observable acceptance, design/architecture, test evidence, owner, and status.",
+      "writes_files": false,
+      "stages": ["define", "design", "build", "verify", "release", "learn"]
+    },
+    {
+      "name": "audit_product_readiness",
+      "description": "Summarize lifecycle, handoff, and requirement-traceability evidence in a product workspace. Never grants release approval or claims unrun checks passed.",
+      "writes_files": false,
+      "stages": ["verify", "release", "learn"]
+    }
+  ],
+  "skills": {
+    "application-architecture": {"stages": ["design", "build"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "backend-architecture": {"stages": ["design", "build"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "business-architecture": {"stages": ["discover", "define", "design"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "database-engineering": {"stages": ["design", "build", "verify"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "delivery-quality": {"stages": ["define", "design", "build", "verify", "release", "learn"], "tools": ["resolve_skill_tools", "audit_lifecycle_checkpoint", "audit_delivery_handoff", "audit_requirement_traceability", "audit_product_readiness"]},
+    "engineering-management": {"stages": ["build", "verify", "release"], "tools": ["resolve_skill_tools", "audit_lifecycle_checkpoint", "audit_delivery_handoff", "audit_product_readiness"]},
+    "frontend-architecture": {"stages": ["design", "build", "verify"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "fullstack-engineering": {"stages": ["build", "verify"], "tools": ["resolve_skill_tools", "audit_requirement_traceability", "audit_product_readiness"]},
+    "product-lifecycle": {"stages": ["discover", "define", "design", "build", "verify", "release", "learn"], "tools": ["resolve_skill_tools", "tooling_status", "bootstrap_product_workspace", "validate_product_artifact", "audit_lifecycle_checkpoint", "audit_delivery_handoff", "audit_requirement_traceability", "audit_product_readiness"]},
+    "product-management": {"stages": ["discover", "define", "learn"], "tools": ["resolve_skill_tools", "bootstrap_product_workspace", "validate_product_artifact", "audit_requirement_traceability", "audit_lifecycle_checkpoint"]},
+    "security-privacy-review": {"stages": ["design", "build", "verify", "release"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_product_readiness"]},
+    "system-architecture": {"stages": ["define", "design", "build"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "technical-direction": {"stages": ["define", "design", "release"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_lifecycle_checkpoint", "audit_product_readiness"]},
+    "test-engineering": {"stages": ["define", "verify", "release"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability", "audit_product_readiness"]},
+    "ui-ux-design": {"stages": ["discover", "design", "verify"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]},
+    "visual-design": {"stages": ["design", "verify"], "tools": ["resolve_skill_tools", "validate_product_artifact", "audit_requirement_traceability"]}
+  }
+}
